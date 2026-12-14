@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "cmakeMinimumRequired": {"major": 3, "minor": 20, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug interpreter (clang-cl, Windows)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "MARKET_NUMERICALS_SOURCE_DIR": "${sourceDir}/../../work/Numericals",
+        "XSIGMA_BIND_LIBCLANG": "C:/LLVM/bin/libclang.dll"
+      }
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "Optimized with symbols",
+      "inherits": "debug",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo"}
+    },
+    {
+      "name": "vs2026",
+      "displayName": "Visual Studio 2026 solution (clang-cl)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "ClangCL",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "MARKET_NUMERICALS_SOURCE_DIR": "${sourceDir}/../../work/Numericals",
+        "XSIGMA_BIND_LIBCLANG": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/Llvm/x64/bin/libclang.dll"
+      }
+    }
+  ],
+  "buildPresets": [
+    {"name": "debug", "configurePreset": "debug"},
+    {"name": "relwithdebinfo", "configurePreset": "relwithdebinfo"},
+    {"name": "vs2026", "configurePreset": "vs2026", "configuration": "Debug"}
+  ],
+  "testPresets": [
+    {"name": "debug", "configurePreset": "debug", "output": {"outputOnFailure": true}},
+    {"name": "relwithdebinfo", "configurePreset": "relwithdebinfo", "output": {"outputOnFailure": true}}
+  ]
+}
