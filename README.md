@@ -33,7 +33,7 @@ Use `relwithdebinfo` in place of `debug` for an optimized build with symbols.
 
 ```powershell
 build\debug\khwarizmipython.exe script.py
-build\debug\khwarizmipython.exe -m pytest ..\DateTime\bindings\tests
+build\debug\khwarizmipython.exe -m pytest ..\DateTime\Testing\Python
 build\debug\khwarizmipython.exe -i        # REPL
 ```
 

@@ -90,6 +90,6 @@ if(BUILD_TESTING)
            COMMAND khwarizmipython "${CMAKE_CURRENT_SOURCE_DIR}/examples/smoke.py"
   )
   add_test(NAME khwarizmipython_redirect
-           COMMAND khwarizmipython "${CMAKE_CURRENT_SOURCE_DIR}/tests/redirect.py"
+           COMMAND khwarizmipython "${CMAKE_CURRENT_SOURCE_DIR}/Testing/Python/redirect.py"
   )
 endif()
